@@ -6,6 +6,9 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 version = "0.1.0"
 
 [tasks]
+train = "python -m src.scripts.train_models -m"
+compare = "python -m src.scripts.compare_models"
+check-match-split = "python -m src.scripts.check_match_split"
 
 [dependencies]
 pandas = ">=2.3.1,<3"
