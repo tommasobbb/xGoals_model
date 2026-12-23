@@ -35,7 +35,7 @@ XGBoost edges ahead here because it runs without class weights. The grid in `con
 
 ## How it works
 
-1. **`load_shots.py`** reads the raw StatsBomb events and keeps open-play and free-kick shots that have a freeze frame, meaning the position of every visible player at the moment of the shot.
+1. **`load_shots.py`** reads the raw StatsBomb events and keeps all non-penalty shots that have a freeze frame, meaning the position of every visible player at the moment of the shot.
 2. **`make_features.py`** builds 34 features: distance and angle to goal, goalkeeper position, defenders nearby and inside the shot cone, teammates in the box, body part, technique, pressure.
 3. **`train_models.py`** tunes each model with a grid search and 5-fold cross-validation, then evaluates it once on the test set. Random forest, XGBoost and MLP are calibrated with isotonic regression on a separate part of the training data.
 
